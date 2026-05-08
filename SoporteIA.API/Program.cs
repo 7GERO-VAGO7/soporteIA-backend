@@ -4,6 +4,9 @@ using SoporteIA.Application.Interfaces;
 using SoporteIA.Application.Services;
 using SoporteIA.Infrastructure.DependencyInjection;
 using System.Text;
+using FluentValidation;
+using FluentValidation.AspNetCore;
+using SoporteIA.Application.Validators;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,13 +47,13 @@ builder.Services.AddAuthorization(options =>
 });
 
 builder.Services.AddControllers();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
+builder.Services.AddFluentValidationAutoValidation();
+builder.Services.AddValidatorsFromAssemblyContaining<CrearUsuarioValidator>();
 var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
+app.UseMiddleware<SoporteIA.API.Middleware.ErrorHandlingMiddleware>();
 
 app.UseCors("Angular");
 app.UseAuthentication();

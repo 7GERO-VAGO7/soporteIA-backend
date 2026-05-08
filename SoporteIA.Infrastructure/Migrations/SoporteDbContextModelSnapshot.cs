@@ -74,6 +74,22 @@ namespace SoporteIA.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Usuarios");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("00000000-0000-0000-0000-000000000001"),
+                            Activo = true,
+                            CreadoEn = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Departamento = "TI",
+                            DiasHabiles = "Lunes,Martes,Miercoles,Jueves,Viernes",
+                            Email = "admin@soporteia.com",
+                            HorarioFin = new TimeSpan(0, 17, 0, 0, 0),
+                            HorarioInicio = new TimeSpan(0, 8, 0, 0, 0),
+                            Nombre = "Administrador",
+                            PasswordHash = "$2a$11$ie.nO9BBwS8hdWh9Jp4sIO8BhFEQJ9H6S9lVIQ/N/jtDnX3hD8T4u",
+                            Rol = "Administrador"
+                        });
                 });
 #pragma warning restore 612, 618
         }
