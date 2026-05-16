@@ -12,12 +12,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+builder.Services.AddScoped<IRegistroAccesoService, RegistroAccesoService>();
 
 // CORS para Angular
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("Angular", policy =>
-        policy.WithOrigins("http://localhost:4200")
+        policy.AllowAnyOrigin()
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
@@ -44,18 +45,22 @@ builder.Services.AddAuthorization(options =>
         p.RequireClaim("rol", "Administrador"));
     options.AddPolicy("AdminOJefe", p =>
         p.RequireClaim("rol", "Administrador", "JefeDepartamento"));
+    options.AddPolicy("SoloAgente", p =>
+        p.RequireClaim("rol", "Administrador", "Agente"));
 });
 
 builder.Services.AddControllers();
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<CrearUsuarioValidator>();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
 var app = builder.Build();
 
 app.UseSwagger();
 app.UseSwaggerUI();
-app.UseMiddleware<SoporteIA.API.Middleware.ErrorHandlingMiddleware>();
-
 app.UseCors("Angular");
+app.UseMiddleware<SoporteIA.API.Middleware.ErrorHandlingMiddleware>();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

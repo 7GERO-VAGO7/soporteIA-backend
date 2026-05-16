@@ -22,6 +22,45 @@ namespace SoporteIA.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SoporteIA.Domain.Entities.RegistroAcceso", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("AccesoBloqueado")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Departamento")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
+                    b.Property<DateTime>("FechaEntrada")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaSalida")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("MotivoBloqueado")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("TipoRegistro")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("RegistrosAcceso");
+                });
+
             modelBuilder.Entity("SoporteIA.Domain.Entities.Usuario", b =>
                 {
                     b.Property<Guid>("Id")
@@ -87,9 +126,20 @@ namespace SoporteIA.Infrastructure.Migrations
                             HorarioFin = new TimeSpan(0, 17, 0, 0, 0),
                             HorarioInicio = new TimeSpan(0, 8, 0, 0, 0),
                             Nombre = "Administrador",
-                            PasswordHash = "$2a$11$ie.nO9BBwS8hdWh9Jp4sIO8BhFEQJ9H6S9lVIQ/N/jtDnX3hD8T4u",
+                            PasswordHash = "$2a$11$WgT2NAV7kxoLsQygLGa9NOZn7zY3n1xeuL6i2tdQ6sYCVMyWfsFDu",
                             Rol = "Administrador"
                         });
+                });
+
+            modelBuilder.Entity("SoporteIA.Domain.Entities.RegistroAcceso", b =>
+                {
+                    b.HasOne("SoporteIA.Domain.Entities.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
                 });
 #pragma warning restore 612, 618
         }

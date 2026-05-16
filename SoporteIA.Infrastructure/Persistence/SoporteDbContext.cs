@@ -9,6 +9,7 @@ namespace SoporteIA.Infrastructure.Persistence
             : base(options) { }
 
         public DbSet<Usuario> Usuarios => Set<Usuario>();
+        public DbSet<RegistroAcceso> RegistrosAcceso => Set<RegistroAcceso>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -26,7 +27,19 @@ namespace SoporteIA.Infrastructure.Persistence
                     v => v.Split(",", StringSplitOptions.RemoveEmptyEntries));
             });
 
-           
+            modelBuilder.Entity<RegistroAcceso>(entity =>
+            {
+                entity.HasKey(r => r.Id);
+                entity.Property(r => r.Departamento).IsRequired().HasMaxLength(80);
+                entity.Property(r => r.TipoRegistro).IsRequired().HasMaxLength(20);
+                entity.Property(r => r.MotivoBloqueado).HasMaxLength(200);
+                entity.HasOne(r => r.Usuario)
+                    .WithMany()
+                    .HasForeignKey(r => r.UsuarioId)
+                    .OnDelete(DeleteBehavior.Restrict);
+            });
+
+            // Seed Admin
             modelBuilder.Entity<Usuario>().HasData(new Usuario
             {
                 Id = Guid.Parse("00000000-0000-0000-0000-000000000001"),

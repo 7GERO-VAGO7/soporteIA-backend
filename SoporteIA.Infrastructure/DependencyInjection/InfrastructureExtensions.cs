@@ -18,6 +18,7 @@ namespace SoporteIA.Infrastructure.DependencyInjection
                     configuration.GetConnectionString("DefaultConnection")));
 
             services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+            services.AddScoped<IRegistroAccesoRepository, RegistroAccesoRepository>();
 
             return services;
         }
